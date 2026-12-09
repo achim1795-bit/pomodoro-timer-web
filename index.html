@@ -10,6 +10,8 @@
   <main class="container">
     <h1>pomodoro</h1>
 
+    <p class="clock" id="clock" aria-label="현재 시간"></p>
+
     <section class="timer" aria-label="남은 시간">
       <span class="timer-time" id="time">25:00</span>
     </section>
@@ -22,6 +24,16 @@
 
     <button type="button" class="btn btn-settings" id="settings">설정</button>
   </main>
+  <script>
+    (function () {
+      var clock = document.getElementById('clock');
+      function updateClock() {
+        clock.textContent = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    })();
+  </script>
   <script src="index.js"></script>
 </body>
 </html>
